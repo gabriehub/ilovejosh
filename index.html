@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I love you, Josh ♡</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Quicksand:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --lavender: #e8d5f5;
+    --purple-light: #c9a8e8;
+    --purple-mid: #9b59b6;
+    --purple-deep: #6c3483;
+    --purple-dark: #3d1a5c;
+    --white: #fdf8ff;
+    --pink: #f0c0e8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--purple-dark);
+    color: var(--white);
+    font-family: 'Quicksand', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* FLOATING HEARTS */
+  .hearts-bg {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .heart {
+    position: absolute;
+    bottom: -50px;
+    font-size: 1.2rem;
+    animation: floatUp linear infinite;
+    opacity: 0.3;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 0.3; }
+    90% { opacity: 0.2; }
+    100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* STARS */
+  .stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: var(--lavender);
+    border-radius: 50%;
+    animation: twinkle ease-in-out infinite;
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.5); }
+  }
+
+  /* SECTIONS */
+  section { position: relative; z-index: 1; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 3rem 2rem;
+    background: radial-gradient(ellipse at center, rgba(155,89,182,0.3) 0%, transparent 70%);
+  }
+
+  .dog-top {
+    font-size: 5rem;
+    margin-bottom: 1rem;
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 400;
+    color: var(--lavender);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--pink);
+  }
+
+  .infinity {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    color: var(--purple-light);
+    margin: 1.5rem 0;
+    letter-spacing: 0.05em;
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+  }
+
+  .heart-symbol {
+    font-size: 3rem;
+    animation: pulse 1.5s ease-in-out infinite;
+    display: inline-block;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+  }
+
+  /* DIVIDER */
+  .paw-divider {
+    text-align: center;
+    font-size: 1.5rem;
+    letter-spacing: 1rem;
+    opacity: 0.4;
+    margin: 2rem 0;
+  }
+
+  /* WHY YOU'RE MY BEST FRIEND */
+  .reasons-section {
+    padding: 5rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    color: var(--pink);
+    text-align: center;
+    margin-bottom: 3rem;
+    font-style: italic;
+  }
+
+  .reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .reason-card {
+    background: rgba(155,89,182,0.15);
+    border: 1px solid rgba(201,168,232,0.3);
+    border-radius: 16px;
+    padding: 1.8rem;
+    text-align: center;
+    transition: all 0.3s;
+    backdrop-filter: blur(10px);
+  }
+
+  .reason-card:hover {
+    background: rgba(155,89,182,0.3);
+    border-color: var(--purple-light);
+    transform: translateY(-5px);
+  }
+
+  .reason-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+
+  .reason-text {
+    font-size: 1rem;
+    color: var(--lavender);
+    line-height: 1.6;
+    font-weight: 400;
+  }
+
+  /* CAVAPOO SECTION */
+  .dogs-section {
+    padding: 4rem 2rem;
+    text-align: center;
+    background: radial-gradient(ellipse at center, rgba(108,52,131,0.4) 0%, transparent 70%);
+  }
+
+  .dogs-row {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+    font-size: 4rem;
+  }
+
+  .dog-card {
+    background: rgba(155,89,182,0.15);
+    border: 1px solid rgba(201,168,232,0.2);
+    border-radius: 50%;
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    transition: all 0.3s;
+    animation: wobble 3s ease-in-out infinite;
+  }
+
+  .dog-card:nth-child(2) { animation-delay: 0.3s; }
+  .dog-card:nth-child(3) { animation-delay: 0.6s; }
+  .dog-card:nth-child(4) { animation-delay: 0.9s; }
+  .dog-card:nth-child(5) { animation-delay: 1.2s; }
+
+  @keyframes wobble {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+
+  .dog-card:hover { background: rgba(155,89,182,0.4); transform: scale(1.15) rotate(0deg) !important; }
+
+  .dogs-caption {
+    margin-top: 1.5rem;
+    font-size: 0.85rem;
+    color: var(--purple-light);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  /* LOVE NOTE */
+  .love-note {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 5rem 2rem;
+    text-align: center;
+  }
+
+  .love-note blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    font-style: italic;
+    color: var(--lavender);
+    line-height: 1.8;
+    border-left: 3px solid var(--purple-mid);
+    padding-left: 2rem;
+    text-align: left;
+    margin: 2rem 0;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 3rem 2rem;
+    text-align: center;
+    border-top: 1px solid rgba(201,168,232,0.2);
+  }
+
+  .footer-dogs { font-size: 2rem; letter-spacing: 0.5rem; margin-bottom: 1rem; }
+
+  .footer-text {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--purple-light);
+  }
+
+  /* FADE IN */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 600px) {
+    .reasons-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating hearts -->
+<div class="hearts-bg" id="heartsContainer"></div>
+
+<!-- Stars -->
+<div class="stars" id="starsContainer"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="dog-top">🐶</div>
+  <h1>I love you,<br><em>Josh.</em></h1>
+  <div class="infinity">I love you infinitely</div>
+  <div class="heart-symbol">♡</div>
+</section>
+
+<div class="paw-divider">🐾 🐾 🐾</div>
+
+<!-- WHY YOU'RE MY BEST FRIEND -->
+<section class="reasons-section fade-in">
+  <h2 class="section-title">Why you're my best friend</h2>
+  <div class="reasons-grid">
+    <div class="reason-card">
+      <div class="reason-icon">🌸</div>
+      <div class="reason-text">You're kind</div>
+    </div>
+    <div class="reason-card">
+      <div class="reason-icon">💪</div>
+      <div class="reason-text">You're resilient</div>
+    </div>
+    <div class="reason-card">
+      <div class="reason-icon">🎨</div>
+      <div class="reason-text">You're creative</div>
+    </div>
+    <div class="reason-card">
+      <div class="reason-icon">✨</div>
+      <div class="reason-text">You're one in 8 billion</div>
+    </div>
+    <div class="reason-card">
+      <div class="reason-icon">🌍</div>
+      <div class="reason-text">You love the Earth</div>
+    </div>
+    <div class="reason-card">
+      <div class="reason-icon">🌱</div>
+      <div class="reason-text">You love sustainability</div>
+    </div>
+    <div class="reason-card">
+      <div class="reason-icon">🌙</div>
+      <div class="reason-text">Your smile moves my soul</div>
+    </div>
+    <div class="reason-card">
+      <div class="reason-icon">💃</div>
+      <div class="reason-text">I love dancing and being with you</div>
+    </div>
+  </div>
+</section>
+
+<div class="paw-divider">🐾 🐾 🐾</div>
+
+<!-- CAVAPOO DOGS -->
+<section class="dogs-section fade-in">
+  <h2 class="section-title">Our kind of love</h2>
+  <div class="dogs-row">
+    <div class="dog-card">🐶</div>
+    <div class="dog-card">🐾</div>
+    <div class="dog-card">♡</div>
+    <div class="dog-card">🐾</div>
+    <div class="dog-card">🐶</div>
+  </div>
+  <p class="dogs-caption">soft, curly, and endlessly loveable — just like us</p>
+</section>
+
+<!-- HAIKU -->
+<section class="love-note fade-in">
+  <h2 class="section-title">A haiku for you</h2>
+  <div style="background: rgba(155,89,182,0.15); border: 1px solid rgba(201,168,232,0.3); border-radius: 16px; padding: 3rem 2rem; max-width: 500px; margin: 0 auto;">
+    <p style="font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(1.1rem, 2.5vw, 1.5rem); color: var(--lavender); line-height: 2.2; text-align: center; letter-spacing: 0.03em;">
+      You're a joyful dance<br>
+      shaped by dreamers like your Pa —<br>
+      dance his story now
+    </p>
+  </div>
+</section>
+
+<div class="paw-divider">🐾 🐾 🐾</div>
+
+<!-- LOVE NOTE -->
+<section class="love-note fade-in">
+  <h2 class="section-title">Always</h2>
+  <blockquote>
+    "I love you infinitely — not just today, not just always, but beyond every word I know for always."
+  </blockquote>
+  <div class="heart-symbol" style="font-size: 4rem; margin-top: 2rem;">♡</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-dogs">🐶 🐾 🐶</div>
+  <div class="footer-text">forever & infinitely yours ♡</div>
+</footer>
+
+<script>
+  // Floating hearts
+  const heartsContainer = document.getElementById('heartsContainer');
+  const heartChars = ['♡', '♡', '♡', '🐾', '✨'];
+  for (let i = 0; i < 20; i++) {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.textContent = heartChars[Math.floor(Math.random() * heartChars.length)];
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.animationDuration = (8 + Math.random() * 12) + 's';
+    heart.style.animationDelay = (Math.random() * 10) + 's';
+    heart.style.fontSize = (0.8 + Math.random() * 1.5) + 'rem';
+    heartsContainer.appendChild(heart);
+  }
+
+  // Stars
+  const starsContainer = document.getElementById('starsContainer');
+  for (let i = 0; i < 60; i++) {
+    const star = document.createElement('div');
+    star.classList.add('star');
+    star.style.left = Math.random() * 100 + 'vw';
+    star.style.top = Math.random() * 100 + 'vh';
+    star.style.animationDuration = (2 + Math.random() * 4) + 's';
+    star.style.animationDelay = (Math.random() * 4) + 's';
+    starsContainer.appendChild(star);
+  }
+
+  // Fade in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
